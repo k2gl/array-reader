@@ -67,6 +67,22 @@ final class DateTimeTest extends TestCase
             ->throws(TypeMismatchException::class);
     }
 
+    public function testFormattedDateWithANullByteThrowsTypeMismatch(): void
+    {
+        $reader = ArrayReader::of(['day' => "2024-01-15\0"]);
+
+        fact(static fn () => $reader->dateTime('day', 'Y-m-d'))->throws(TypeMismatchException::class);
+    }
+
+    public function testFormattedDatesWithANullByteUseTheDefault(): void
+    {
+        $default = new DateTimeImmutable('2000-01-01');
+        $reader = ArrayReader::of(['day' => "2024-01-15\0", 'days' => ['2024-01-01', "2024-01-15\0"]]);
+
+        fact($reader->dateTimeOr('day', $default, 'Y-m-d'))->is($default);
+        fact($reader->dateTimesOr('days', [$default], 'Y-m-d'))->is([$default]);
+    }
+
     public function testOrReturnsDefaultOnMissingKey(): void
     {
         $default = new DateTimeImmutable('2000-01-01');

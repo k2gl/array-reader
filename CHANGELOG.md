@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.2
+
+Formatted date readers handle values containing a null byte as invalid dates.
+`dateTime()` and `dateTimes()` throw `TypeMismatchException`, and their `*Or`
+variants return the supplied default.
+
 ## 2.7.0
 
 Add collection casters that turn a list into typed values without a manual `array_map()`:
