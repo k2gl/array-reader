@@ -944,6 +944,10 @@ abstract class AbstractArrayReader
         }
 
         if ($format !== null) {
+            if (str_contains($string, "\0")) {
+                return Miss::Value;
+            }
+
             $dateTime = DateTimeImmutable::createFromFormat($format, $string);
             $errors = DateTimeImmutable::getLastErrors();
 
