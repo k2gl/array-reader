@@ -301,6 +301,10 @@ pulls nothing else into your dependency tree: no transitive packages to audit, n
 to resolve, and it is safe to drop into any application or library, including ones that must stay
 dependency-light.
 
+## Further reading
+
+- [Reading untrusted input](docs/validating-input.md)
+
 ## License
 
 MIT © Nick Harin. See [LICENSE](LICENSE).
